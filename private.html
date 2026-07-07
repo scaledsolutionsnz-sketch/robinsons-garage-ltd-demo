@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tell Us More | Robinsons Garage Ltd</title>
+<meta name="description" content="Share your feedback directly with Robinsons Garage Ltd, Prebbleton." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23ff5a1f'/%3E%3Ctext x='50' y='70' font-family='Arial Narrow,sans-serif' font-size='58' font-weight='bold' text-anchor='middle' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">R</span><span class="brand-name">Robinsons Garage<small>Prebbleton</small></span></a>
+    <a class="nav-phone" href="tel:+64220375143">022 037 5143</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap page-hero-inner">
+    <span class="eyebrow" style="justify-content:center">We're listening</span>
+    <h1>Tell us what happened</h1>
+    <p>Thanks for the honest feedback — it goes straight to the workshop so we can put it right and do better.</p>
+  </div>
+</section>
+
+<section class="section section--bone">
+  <div class="wrap">
+    <div class="form-card reveal">
+      <form id="feedbackForm" action="https://formsubmit.co/hello@robinsonsgarage.co.nz" method="POST">
+        <input type="hidden" name="_subject" value="New private feedback — Robinsons Garage" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="First and last name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@email.com" required />
+        </div>
+        <div class="field">
+          <label for="rating">Your Rating</label>
+          <select id="rating" name="rating">
+            <option value="1">★ — 1 star</option>
+            <option value="2">★★ — 2 stars</option>
+            <option value="3">★★★ — 3 stars</option>
+            <option value="4">★★★★ — 4 stars</option>
+            <option value="5">★★★★★ — 5 stars</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="feedback">What could we have done better?</label>
+          <textarea id="feedback" name="feedback" placeholder="Tell us about the job and what let you down — the more detail the better." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:18px;">Send Feedback</button>
+      </form>
+
+      <div class="form-success" id="successMsg">
+        <div class="tick">✓</div>
+        <h3 style="font-family:'Fjalla One',sans-serif; text-transform:uppercase; margin-bottom:10px;">Thanks — we've got it</h3>
+        <p style="color:var(--muted)">Your feedback has landed with the workshop. We take it seriously and someone will be in touch if it needs a follow-up.</p>
+        <a href="index.html" class="btn btn-outline-dark" style="margin-top:22px;">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="border-top:1px solid var(--line-dark); padding-top:24px;">
+      <span>© <span class="js-year">2026</span> Robinsons Garage Ltd · Prebbleton</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> · <a href="privacy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Pre-fill rating from URL
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var r = params.get('rating');
+  if (r && r >= 1 && r <= 5) {
+    var sel = document.getElementById('rating');
+    if (sel) sel.value = r;
+  }
+})();
+
+// AJAX submit -> success state (no redirect)
+document.getElementById('feedbackForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.target;
+  var data = new FormData(form);
+  fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+    .then(function () { showSuccess(); })
+    .catch(function () { showSuccess(); });
+});
+function showSuccess() {
+  document.getElementById('feedbackForm').style.display = 'none';
+  document.getElementById('successMsg').classList.add('show');
+}
+document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+</script>
+</body>
+</html>
